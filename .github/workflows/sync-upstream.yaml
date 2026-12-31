@@ -28,4 +28,5 @@ jobs:
       - name: Trigger deploy
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run deploy.yaml --ref master
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run deploy.yaml --ref master --repo "$GITHUB_REPOSITORY"
