@@ -1,0 +1,24 @@
+# TrendRadar —— ora-vpn · 部署名 trendradar
+# 镜像由 .github/workflows/deploy.yaml 在 GitHub arm64 runner 上构建后推 ghcr。
+# 部署时 CI 会把下面的 :latest 换成该次构建的 commit SHA
+# （docker compose 只在 image 字符串变化时才重建容器）。
+services:
+  trendradar:
+    image: ghcr.io/digitalpartty/trendradar:latest
+    container_name: trendradar
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      TZ: Asia/Shanghai
+      WEBSERVER_PORT: "8091"
+    ports:
+      - "127.0.0.1:8091:8091"
+    volumes:
+      - /opt/trendradar/config:/app/config:ro
+      - /opt/trendradar/output:/app/output
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
